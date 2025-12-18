@@ -51,8 +51,13 @@ def count_down(count):
     if count_sec < 10:
         count_sec = f"0{count_sec}"
 
-    print(count)
-    canvas.itemconfig(timer_text, text = f"{count_min}:{count_sec}")
+    #  check if the Minutes is less than zero, then let the minutes show "00"
+    if count_min < 1:
+        canvas.itemconfig(timer_text, text=f"00:{count_sec}")
+    else:
+        canvas.itemconfig(timer_text, text = f"{count_min}:{count_sec}")
+
+
     if count > 0:
         global timer
         timer = window.after(1000, count_down, count - 1)
