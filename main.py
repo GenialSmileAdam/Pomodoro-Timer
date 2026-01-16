@@ -11,6 +11,7 @@ SHORT_BREAK_MIN = 5
 LONG_BREAK_MIN = 20
 reps = 0
 timer = None
+has_timer_started = False
 
 # ---------------------------- TIMER RESET ------------------------------- # 
 def timer_reset():
@@ -24,24 +25,27 @@ def timer_reset():
 # ---------------------------- TIMER MECHANISM ------------------------------- #
 
 def timer_start():
-    global reps
-    reps += 1
-    work_sesh = WORK_MIN * 60
-    s_break_sesh = SHORT_BREAK_MIN * 60
-    l_break_sesh = LONG_BREAK_MIN * 60
+    global reps, has_timer_started
+    if not has_timer_started:
+
+        has_timer_started = True
+        reps += 1
+        work_sesh = WORK_MIN * 60
+        s_break_sesh = SHORT_BREAK_MIN * 60
+        l_break_sesh = LONG_BREAK_MIN * 60
 
 
-    if reps % 8 == 0:
-        count_down(l_break_sesh)
-        timer_label.config(text=" Long  Break", fg= RED)
+        if reps % 8 == 0:
+            count_down(l_break_sesh)
+            timer_label.config(text=" Long  Break", fg= RED)
 
-    elif reps % 2 == 0:
-        count_down(s_break_sesh)
-        timer_label.config(text = " Short Break", fg= PINK)
+        elif reps % 2 == 0:
+            count_down(s_break_sesh)
+            timer_label.config(text = " Short Break", fg= PINK)
 
-    else:
-        count_down(work_sesh)
-        timer_label.config(text = " Work", fg= GREEN)
+        else:
+            count_down(work_sesh)
+            timer_label.config(text = " Work", fg= GREEN)
 
 # ---------------------------- COUNTDOWN MECHANISM ------------------------------- #
 def count_down(count):
@@ -62,6 +66,8 @@ def count_down(count):
         global timer
         timer = window.after(1000, count_down, count - 1)
     else:
+        global has_timer_started
+        has_timer_started = False
         timer_start()
         check_marks = math.floor(reps/2) * "✔"
         check_mark_label.config(text= check_marks)
